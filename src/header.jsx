@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
-import ProductsMenu from "./ProductsMenu";
+import ProductsMenu from "./productsMenu";
 
 const Header = () => {
   const [showProducts, setShowProducts] = useState(false);
