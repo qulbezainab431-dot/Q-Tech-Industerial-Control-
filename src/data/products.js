@@ -9,6 +9,77 @@ const product = (id, name, image, description, details = {}) => ({
   source: details.source || "",
 });
 
+const escapeSvgText = (value) => value
+  .replaceAll("&", "&amp;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;");
+
+const demoSignalConverterImage = (name, index) => {
+  const accents = ["#0f766e", "#2563eb", "#7c3aed", "#c2410c", "#0891b2", "#4d7c0f"];
+  const accent = accents[index % accents.length];
+  const label = escapeSvgText(name.length > 28 ? `${name.slice(0, 25)}...` : name);
+  const number = String(index + 1).padStart(2, "0");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480">
+    <rect width="720" height="480" rx="28" fill="#eef3f7"/>
+    <path d="M0 390h720v90H0z" fill="#dfe7ed"/>
+    <rect x="185" y="70" width="350" height="300" rx="24" fill="#fff" stroke="#24384b" stroke-width="8"/>
+    <rect x="225" y="110" width="270" height="86" rx="12" fill="#21364a"/>
+    <rect x="248" y="128" width="224" height="50" rx="6" fill="${accent}"/>
+    <text x="360" y="160" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="17" font-weight="700" textLength="205" lengthAdjust="spacingAndGlyphs">${label}</text>
+    <circle cx="256" cy="238" r="13" fill="${accent}"/>
+    <circle cx="302" cy="238" r="13" fill="#cbd5e1"/>
+    <circle cx="348" cy="238" r="13" fill="#cbd5e1"/>
+    <rect x="225" y="276" width="270" height="54" rx="8" fill="#e8eef2"/>
+    <path d="M255 303h78m20 0h78" stroke="#24384b" stroke-width="8" stroke-linecap="round"/>
+    <text x="360" y="48" text-anchor="middle" fill="#33485a" font-family="Arial,sans-serif" font-size="18" font-weight="700">DEMO SIGNAL CONVERTER ${number}</text>
+    <text x="360" y="428" text-anchor="middle" fill="#33485a" font-family="Arial,sans-serif" font-size="18" font-weight="700">Illustration only — not a product photograph</text>
+  </svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+};
+
+const signalConverterDemoNames = [
+  "HMT485 – Two-Wire Programmable Signal Converter with RS485 Output",
+  "HMT485-P – Programmable Temperature Signal Converter",
+  "HMT485-R – RTD to RS485 Signal Converter",
+  "HMT485-T – Thermocouple to RS485 Converter",
+  "Universal Programmable Signal Converter",
+  "Multifunction Signal Converter",
+  "Smart Signal Converter",
+  "Digital Signal Converter with RS485 Output",
+  "Modbus RTU Signal Converter",
+  "Two-Wire Temperature Transmitter",
+  "Four-Wire Programmable Signal Converter",
+  "DIN Rail Mounted Signal Converter",
+  "Isolated RS485 Signal Converter",
+  "Analog to RS485 Converter",
+  "4–20 mA to RS485 Converter",
+  "0–10 V to RS485 Converter",
+  "RTD to 4–20 mA Converter",
+  "Thermocouple to 4–20 mA Converter",
+  "Temperature and Humidity RS485 Transmitter",
+  "Pressure to RS485 Signal Converter",
+  "Frequency to RS485 Converter",
+  "Voltage to RS485 Converter",
+  "Current to RS485 Converter",
+  "USB to RS485 Converter",
+  "RS485 to RS232 Converter",
+  "RS485 to Ethernet Converter",
+  "RS485 Repeater",
+  "RS485 Isolator",
+  "RS485 Data Acquisition Module",
+  "Programmable Digital Transmitter",
+];
+
+const signalConverterDemoProducts = signalConverterDemoNames.map((name, index) => product(
+  203 + index,
+  name,
+  demoSignalConverterImage(name, index),
+  "Demo listing based on the supplied product name. Confirm function, input/output, protocol, supply, isolation, specifications and availability against an approved datasheet.",
+  {
+    specifications: ["Demo illustration only; model-specific specifications and availability require confirmation from an approved datasheet."],
+  },
+));
+
 const products = {
   "Control Devices": [
     product(101, "Digital Temperature Controller", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=85", "A controller for monitoring and regulating industrial temperature processes."),
@@ -23,10 +94,10 @@ const products = {
     product(202, "Temperature Transmitter", "/assets/industrial/temperature-transmitter.svg", "Converts a compatible temperature sensor signal into a standardized output for a control or monitoring system.", {
       applications: ["Process monitoring", "Control panels", "Industrial automation"],
       specifications: [
-        "Category choice is pending Q-Tech confirmation: Signal Converter or Temperature Transmitter.",
         "Sensor input, output protocol, accuracy and range are model-dependent; confirm against the selected datasheet.",
       ],
     }),
+    ...signalConverterDemoProducts,
   ],
   "Pressure Transmitters": [
     product(301, "WIKA A-10 Pressure Sensor", "/assets/industrial/pressure-transmitter.svg", "WIKA describes its A-10 as a pressure sensor for industrial environments. Available measuring ranges and configuration depend on the selected variant; consult the official product page and datasheet.", {

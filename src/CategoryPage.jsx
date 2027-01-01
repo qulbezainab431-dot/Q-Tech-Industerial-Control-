@@ -9,7 +9,7 @@ const CategoryPage = () => {
   const categoryName = categoryAliases[requestedCategory] || requestedCategory;
   const categoryProducts = products[categoryName] || [];
   const categoryDescriptions = {
-    "Signal Converters": "Signal conditioning products. The brief leaves open whether the replaced thermometer category should be labelled Signal Converter or Temperature Transmitter; that classification is pending Q-Tech confirmation.",
+    "Signal Converters": "Demo listings are based on the supplied product names. Verify each model's function, specifications, compatibility and availability against approved datasheets.",
     "Pressure Transmitters": "Pressure measurement products and model-specific information. Confirm each range, connection and wetted material against its approved datasheet.",
     "Portable Flow Meters": "Portable measurement instruments for field checks. Product compatibility and performance depend on meter technology and process conditions.",
     "Thermocouples & PT100": "Temperature sensors, including thermocouple assemblies and platinum resistance sensors.",
