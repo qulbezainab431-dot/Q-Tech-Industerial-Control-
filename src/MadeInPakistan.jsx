@@ -3,6 +3,24 @@ import { useState } from "react";
 import { ArrowRight, ChevronDown, Info } from "lucide-react";
 import researchSources from "./data/researchSources";
 
+const thermocoupleConstructions = [
+  {
+    title: "General-purpose thermocouple",
+    subtitle: "Probe assembly",
+    details: "Two dissimilar conductors meet at a measuring junction inside an insulated probe assembly. Sheath, junction style, insertion length and termination are selected for the installation. Confirm the thermocouple letter type and materials against the process conditions.",
+  },
+  {
+    title: "Mineral-insulated thermocouple",
+    subtitle: "Sheathed construction",
+    details: "Thermoelement wires are separated by compacted mineral insulation inside a metal sheath. This compact construction protects the conductors and can suit routed or space-constrained installations. Confirm sheath alloy, diameter, bend radius, junction and rated conditions for the application.",
+  },
+  {
+    title: "High-temperature thermocouple",
+    subtitle: "Elevated-temperature service",
+    details: "A suitable thermoelement is paired with a protective tube or sheath selected for elevated-temperature service. The design depends on process temperature, atmosphere, contamination and exposure time. Verify the complete assembly's continuous and intermittent ratings before selection.",
+  },
+];
+
 const thermocoupleTypes = [
   {
     type: "B",
@@ -89,6 +107,27 @@ const AnimatedPanel = ({ id, open, children }) => (
   </div>
 );
 
+const TypeDisclosure = ({ id, title, subtitle, details, isOpen, onToggle, headingLevel = 3 }) => (
+  <article className="rounded-xl border border-slate-200 bg-slate-50">
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-expanded={isOpen}
+      aria-controls={`${id}-details`}
+      className="flex w-full items-center justify-between gap-3 p-4 text-left"
+    >
+      <span>
+        <span role="heading" aria-level={headingLevel} className="block text-lg font-bold text-slate-950">{title}</span>
+        <span className="mt-1 block text-sm text-slate-600">{subtitle}</span>
+      </span>
+      <ChevronDown className={`shrink-0 text-amber-700 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} size={18} />
+    </button>
+    <AnimatedPanel id={`${id}-details`} open={isOpen}>
+      <p className="px-4 pb-4 text-sm leading-7 text-slate-700">{details}</p>
+    </AnimatedPanel>
+  </article>
+);
+
 const Pt100WiringDiagram = ({ wires, title }) => (
   <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
     <h3 className="text-lg font-bold text-slate-950">{title}</h3>
@@ -150,37 +189,56 @@ const MadeInPakistan = () => {
               <span>
                 <span className="block text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Explore sensor types</span>
                 <span role="heading" aria-level="2" className="mt-2 block text-2xl font-semibold text-slate-950 md:text-3xl">Thermocouples</span>
-                <span className="mt-2 block text-sm leading-6 text-slate-600">Open to compare common standardized letter types.</span>
+                <span className="mt-2 block text-sm leading-6 text-slate-600">Explore probe constructions and standardized letter types.</span>
               </span>
               <ChevronDown className={`shrink-0 text-amber-700 transition-transform duration-300 ${openSection === "thermocouples" ? "rotate-180" : ""}`} />
             </button>
             <AnimatedPanel id="thermocouple-types-panel" open={openSection === "thermocouples"}>
               <div className="grid gap-3 px-6 pb-6 md:grid-cols-2 md:px-8 md:pb-8">
                 <p className="text-sm leading-7 text-slate-600 md:col-span-2">
-                  Type letters identify different thermoelement combinations. Select a type only after checking process temperature, atmosphere, probe construction and instrument compatibility.
+                  Browse common probe constructions and standardized thermocouple letter types. Select the complete sensor based on process temperature, atmosphere, construction and instrument compatibility.
                 </p>
+                <div className="space-y-3 md:col-span-2">
+                  <h3 className="text-lg font-semibold text-slate-950">Probe constructions</h3>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {thermocoupleConstructions.map((item) => {
+                      const itemId = `thermocouple-construction-${item.title.replaceAll(" ", "-")}`;
+                      const isOpen = openType === itemId;
+                      return (
+                        <TypeDisclosure
+                          key={item.title}
+                          id={itemId}
+                          title={item.title}
+                          subtitle={item.subtitle}
+                          details={item.details}
+                          isOpen={isOpen}
+                          onToggle={() => toggleType(itemId)}
+                          headingLevel={4}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+                <div className="space-y-3 md:col-span-2">
+                  <h3 className="text-lg font-semibold text-slate-950">Standardized letter types</h3>
+                  <p className="text-sm leading-7 text-slate-600">
+                    Letter types identify the thermoelement materials; they are separate from probe construction.
+                  </p>
+                </div>
                 {thermocoupleTypes.map((item) => {
                   const itemId = `thermocouple-type-${item.type}`;
                   const isOpen = openType === itemId;
                   return (
-                    <article key={item.type} className="rounded-xl border border-slate-200 bg-slate-50">
-                      <button
-                        type="button"
-                        onClick={() => toggleType(itemId)}
-                        aria-expanded={isOpen}
-                        aria-controls={`${itemId}-details`}
-                        className="flex w-full items-center justify-between gap-3 p-4 text-left"
-                      >
-                        <span>
-                          <span role="heading" aria-level="3" className="block text-lg font-bold text-slate-950">Type {item.type}</span>
-                          <span className="mt-1 block text-sm text-slate-600">{item.family}</span>
-                        </span>
-                        <ChevronDown className={`shrink-0 text-amber-700 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} size={18} />
-                      </button>
-                      <AnimatedPanel id={`${itemId}-details`} open={isOpen}>
-                        <p className="px-4 pb-4 text-sm leading-7 text-slate-700">{item.details}</p>
-                      </AnimatedPanel>
-                    </article>
+                    <TypeDisclosure
+                      key={item.type}
+                      id={itemId}
+                      title={`Type ${item.type}`}
+                      subtitle={item.family}
+                      details={item.details}
+                      isOpen={isOpen}
+                      onToggle={() => toggleType(itemId)}
+                      headingLevel={4}
+                    />
                   );
                 })}
                 <div className="grid gap-4 md:col-span-2 md:grid-cols-2">
