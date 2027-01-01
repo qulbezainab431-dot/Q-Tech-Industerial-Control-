@@ -11,7 +11,6 @@ const Header = () => {
 
   const navItems = [
     { name: "Calibration Services", path: "/calibration" },
-    { name: "Food Grade Lubricants", path: "/food-grade-lubricants" },
     { name: "Automation Innovation", path: "/automation" },
     { name: "Contact Us", path: "/contact" },
     { name: "About Us", path: "/about" },

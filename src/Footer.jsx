@@ -31,7 +31,6 @@ const Footer = () => {
     { label: "About Us", to: "/about" },
     { label: "Contact Us", to: "/contact" },
     { label: "Made in Pakistan", to: "/made-in-pakistan" },
-    { label: "Food Grade Lubricants", to: "/food-grade-lubricants" },
     { label: "Calibration Services", to: "/calibration" },
     { label: "Automation Innovation", to: "/automation" },
   ];

@@ -1,4 +1,5 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 const cards = [
   {
@@ -37,7 +38,39 @@ const Grid = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="bg-slate-100 px-5 py-20 md:px-8 md:py-24">
+    <>
+      <section className="bg-slate-950 px-5 py-16 text-white md:px-8 md:py-20">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 md:grid-cols-[.9fr_1.1fr]">
+          <img
+            src="/assets/industrial/food-grade-lubricant.svg"
+            alt="Unbranded illustration of a lubricant container"
+            loading="lazy"
+            className="w-full rounded-2xl bg-slate-100"
+          />
+          <div>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-amber-400">
+              Industrial maintenance
+            </p>
+            <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
+              Food Grade Lubricants
+            </h2>
+            <h3 className="mt-4 text-xl font-medium text-slate-200 md:text-2xl">
+              Select carefully for food and beverage environments
+            </h3>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
+              Consider equipment compatibility, operating conditions, incidental-contact risk and applicable site requirements. Confirm product suitability and documentation before use.
+            </p>
+            <Link
+              to="/food-grade-lubricants"
+              className="mt-7 inline-flex items-center gap-2 rounded-md bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-white"
+            >
+              Explore the range <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-100 px-5 py-20 md:px-8 md:py-24">
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
@@ -89,13 +122,10 @@ const Grid = () => {
             <span><span className="block text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Local range</span><span className="mt-2 block text-xl font-semibold">Made in Pakistan</span></span>
             <span aria-hidden="true" className="text-2xl text-amber-400">→</span>
           </button>
-          <button type="button" onClick={() => navigate("/food-grade-lubricants")} className="flex items-center justify-between gap-4 rounded-xl border border-slate-300 bg-white p-6 text-left text-slate-950 transition hover:border-amber-400">
-            <span><span className="block text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Industrial maintenance</span><span className="mt-2 block text-xl font-semibold">Food Grade Lubricants</span></span>
-            <span aria-hidden="true" className="text-2xl text-amber-700">→</span>
-          </button>
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 };
 
