@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Factory, Info } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ChevronDown, Factory, Info } from "lucide-react";
 import researchSources from "./data/researchSources";
 
 const constructionFields = [
@@ -48,20 +49,95 @@ const constructionFields = [
 ];
 
 const thermocoupleTypes = [
-  ["B", "Platinum-rhodium family"],
-  ["E", "Base-metal family"],
-  ["J", "Base-metal family"],
-  ["K", "Base-metal family"],
-  ["N", "Base-metal family"],
-  ["R", "Platinum-rhodium family"],
-  ["S", "Platinum-rhodium family"],
-  ["T", "Base-metal family"],
+  {
+    type: "B",
+    family: "Platinum-rhodium family",
+    details: "Type B pairs platinum-30% rhodium with platinum-6% rhodium conductors. It is intended for high-temperature measurement with compatible protection and installation. Its suitability at lower temperatures is limited, so confirm the approved operating range before selection.",
+  },
+  {
+    type: "E",
+    family: "Base-metal family",
+    details: "Type E pairs nickel-chromium with copper-nickel conductors. It produces a relatively strong thermoelectric signal among common base-metal types. Select it only after checking the process atmosphere, temperature range and instrument compatibility.",
+  },
+  {
+    type: "J",
+    family: "Base-metal family",
+    details: "Type J pairs an iron conductor with a copper-nickel conductor. The iron leg can be vulnerable to oxidation in some high-temperature environments. Check the process atmosphere and probe protection before choosing this type.",
+  },
+  {
+    type: "K",
+    family: "Base-metal family",
+    details: "Type K pairs nickel-chromium with nickel-aluminum conductors and is widely used in industrial measurement. Conditions such as atmosphere and thermal cycling can affect sensor performance. Confirm the sheath, installation and calibration requirements for the process.",
+  },
+  {
+    type: "N",
+    family: "Base-metal family",
+    details: "Type N uses Nicrosil and Nisil conductors. It is an alternative to Type K for some elevated-temperature applications where stability is important. Actual performance depends on the probe construction and operating environment.",
+  },
+  {
+    type: "R",
+    family: "Platinum-rhodium family",
+    details: "Type R pairs platinum-13% rhodium with platinum. It is used for high-temperature measurement with suitable protection and instrumentation. Contamination, atmosphere and installation can affect performance, so verify the full assembly requirements.",
+  },
+  {
+    type: "S",
+    family: "Platinum-rhodium family",
+    details: "Type S pairs platinum-10% rhodium with platinum. It is used in high-temperature measurement where compatible instruments and protection are provided. Confirm the application conditions and calibration needs against the approved datasheet.",
+  },
+  {
+    type: "T",
+    family: "Base-metal family",
+    details: "Type T pairs copper with copper-nickel conductors and is commonly considered for lower-temperature measurements. Lead wire, reference-junction compensation and installation affect the final reading. Confirm that the sensor and instrument are configured for Type T.",
+  },
 ];
 
-const Pt100WiringDiagram = ({ wires, title, description }) => (
+const pt100Types = [
+  {
+    title: "2-wire connection",
+    description: "Two leads connect the Pt100 element to the measuring instrument. The resistance of both leads adds to the measured resistance. Use only where the resulting lead error is acceptable or the instrument can account for it.",
+    wires: [
+      { label: "A", color: "#c56b45" },
+      { label: "B", color: "#367fa1" },
+    ],
+  },
+  {
+    title: "3-wire connection",
+    description: "Three leads allow common bridge measurement methods to compensate for lead resistance. This compensation assumes the relevant lead resistances are closely matched. Verify the sensor wiring and instrument input are compatible.",
+    wires: [
+      { label: "A", color: "#c56b45" },
+      { label: "A′", color: "#d49d45" },
+      { label: "B", color: "#367fa1" },
+    ],
+  },
+  {
+    title: "4-wire connection",
+    description: "Separate force and sense leads let the instrument measure voltage at the element while reducing the effect of lead resistance. This arrangement provides the strongest lead-resistance compensation of these common configurations. Follow the instrument terminal diagram when connecting it.",
+    wires: [
+      { label: "Force A", color: "#c56b45" },
+      { label: "Sense A", color: "#d49d45" },
+      { label: "Sense B", color: "#367fa1" },
+      { label: "Force B", color: "#557b5d" },
+    ],
+  },
+];
+
+const AnimatedPanel = ({ id, open, children }) => (
+  <div
+    id={id}
+    aria-hidden={!open}
+    inert={!open}
+    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+      open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+    }`}
+  >
+    <div className="min-h-0 overflow-hidden">{children}</div>
+  </div>
+);
+
+const Pt100WiringDiagram = ({ wires, title }) => (
   <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
     <h3 className="text-lg font-bold text-slate-950">{title}</h3>
-    <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">{description}</p>
+    <p className="mt-2 text-sm leading-6 text-slate-600">Conceptual wiring only; use the selected transmitter or instrument terminal diagram.</p>
     <svg viewBox="0 0 360 150" role="img" aria-label={`${title} conceptual PT100 connection diagram`} className="mt-4 w-full">
       <rect x="0" y="0" width="360" height="150" rx="14" fill="#f1f5f8" />
       <text x="20" y="29" fill="#496173" fontSize="12" fontFamily="Arial">RTD input</text>
@@ -86,11 +162,23 @@ const Pt100WiringDiagram = ({ wires, title, description }) => (
       })}
       <text x="297" y="131" textAnchor="middle" fill="#496173" fontSize="10" fontFamily="Arial">resistive element</text>
     </svg>
-    <p className="mt-3 text-xs leading-5 text-slate-500">Conceptual wiring only; use the selected transmitter or instrument terminal diagram.</p>
   </article>
 );
 
-const MadeInPakistan = () => (
+const MadeInPakistan = () => {
+  const [openSection, setOpenSection] = useState("");
+  const [openType, setOpenType] = useState("");
+
+  const toggleSection = (section) => {
+    setOpenSection((current) => (current === section ? "" : section));
+    setOpenType("");
+  };
+
+  const toggleType = (type) => {
+    setOpenType((current) => (current === type ? "" : type));
+  };
+
+  return (
   <main className="min-h-screen bg-slate-50 text-slate-900">
     <section className="relative overflow-hidden bg-slate-950 px-5 py-20 text-white md:px-8 md:py-28">
       <div className="absolute -right-20 -top-28 h-96 w-96 rounded-full border-[44px] border-white/5" />
@@ -132,46 +220,113 @@ const MadeInPakistan = () => (
 
     <section className="bg-white px-5 py-16 md:px-8">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Thermocouple reference</p>
-          <h2 className="mt-2 text-3xl font-semibold">Common standardized letter types</h2>
-          <p className="mt-3 max-w-3xl leading-7 text-slate-600">Type letters identify defined thermoelement combinations. Type alone is not enough to select a probe: confirm temperature range, atmosphere, sheath and accuracy from a product datasheet.</p>
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {thermocoupleTypes.map(([type, family]) => (
-            <div key={type} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <p className="text-2xl font-bold text-slate-900">Type {type}</p>
-              <p className="mt-1 text-sm text-slate-600">{family}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <img src="/assets/industrial/thermocouple.svg" alt="Illustration of a sheathed thermocouple probe; not a product photograph" className="w-full rounded-2xl" loading="lazy" />
-          <img src="/assets/industrial/mineral-insulated-thermocouple.svg" alt="Illustrative cutaway of a mineral-insulated thermocouple; not to scale" className="w-full rounded-2xl" loading="lazy" />
-        </div>
-      </div>
-    </section>
+        <div className="space-y-5">
+          <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <button
+              type="button"
+              onClick={() => toggleSection("thermocouples")}
+              aria-expanded={openSection === "thermocouples"}
+              aria-controls="thermocouple-types-panel"
+              className="flex w-full items-center justify-between gap-4 p-6 text-left transition hover:bg-slate-50 md:p-8"
+            >
+              <span>
+                <span className="block text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Explore sensor types</span>
+                <span role="heading" aria-level="2" className="mt-2 block text-2xl font-semibold text-slate-950 md:text-3xl">Thermocouples</span>
+                <span className="mt-2 block text-sm leading-6 text-slate-600">Open to compare common standardized letter types.</span>
+              </span>
+              <ChevronDown className={`shrink-0 text-amber-700 transition-transform duration-300 ${openSection === "thermocouples" ? "rotate-180" : ""}`} />
+            </button>
+            <AnimatedPanel id="thermocouple-types-panel" open={openSection === "thermocouples"}>
+              <div className="grid gap-3 px-6 pb-6 md:grid-cols-2 md:px-8 md:pb-8">
+                <p className="text-sm leading-7 text-slate-600 md:col-span-2">
+                  Type letters identify different thermoelement combinations. Select a type only after checking process temperature, atmosphere, probe construction and instrument compatibility.
+                </p>
+                {thermocoupleTypes.map((item) => {
+                  const itemId = `thermocouple-type-${item.type}`;
+                  const isOpen = openType === itemId;
+                  return (
+                    <article key={item.type} className="rounded-xl border border-slate-200 bg-slate-50">
+                      <button
+                        type="button"
+                        onClick={() => toggleType(itemId)}
+                        aria-expanded={isOpen}
+                        aria-controls={`${itemId}-details`}
+                        className="flex w-full items-center justify-between gap-3 p-4 text-left"
+                      >
+                        <span>
+                          <span role="heading" aria-level="3" className="block text-lg font-bold text-slate-950">Type {item.type}</span>
+                          <span className="mt-1 block text-sm text-slate-600">{item.family}</span>
+                        </span>
+                        <ChevronDown className={`shrink-0 text-amber-700 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} size={18} />
+                      </button>
+                      <AnimatedPanel id={`${itemId}-details`} open={isOpen}>
+                        <p className="px-4 pb-4 text-sm leading-7 text-slate-700">{item.details}</p>
+                      </AnimatedPanel>
+                    </article>
+                  );
+                })}
+                <div className="grid gap-4 md:col-span-2 md:grid-cols-2">
+                  <img src="/assets/industrial/thermocouple.svg" alt="Illustration of a sheathed thermocouple probe; not a product photograph" className="w-full rounded-xl" loading="lazy" />
+                  <img src="/assets/industrial/mineral-insulated-thermocouple.svg" alt="Illustrative cutaway of a mineral-insulated thermocouple; not to scale" className="w-full rounded-xl" loading="lazy" />
+                </div>
+              </div>
+            </AnimatedPanel>
+          </section>
 
-    <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-      <div className="mb-8">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">PT100 connection concepts</p>
-        <h2 className="mt-2 text-3xl font-semibold">2-wire, 3-wire and 4-wire</h2>
-        <p className="mt-3 max-w-3xl leading-7 text-slate-600">The Pt100 element has a nominal 100 Ω resistance at 0 °C. Additional wires help an instrument account for lead resistance. These are conceptual diagrams, not terminal pinouts.</p>
-      </div>
-      <div className="grid gap-5 lg:grid-cols-3">
-        <Pt100WiringDiagram title="2-wire connection" description="The same pair of leads carries the measurement. Lead resistance adds to the measured resistance." wires={[
-          { label: "A", color: "#c56b45" }, { label: "B", color: "#367fa1" },
-        ]} />
-        <Pt100WiringDiagram title="3-wire connection" description="A third lead enables common bridge measurement methods to compensate lead resistance when the leads are appropriately matched." wires={[
-          { label: "A", color: "#c56b45" }, { label: "A′", color: "#d49d45" }, { label: "B", color: "#367fa1" },
-        ]} />
-        <Pt100WiringDiagram title="4-wire connection" description="Separate force and sense leads enable the instrument to reduce the effect of lead resistance in the measurement." wires={[
-          { label: "Force A", color: "#c56b45" }, { label: "Sense A", color: "#d49d45" }, { label: "Sense B", color: "#367fa1" }, { label: "Force B", color: "#557b5d" },
-        ]} />
-      </div>
-      <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-6">
-        <h3 className="flex items-center gap-2 font-bold"><Info size={18} /> Designations to confirm before listing</h3>
-        <p className="mt-2 text-sm leading-7 text-slate-700">Pt50, Pt200 and Pt500 are shown here only as unverified terms from the brief. They may refer to nominal platinum resistance values at a reference temperature in some product contexts, but their exact meaning, standard, curve and Q-Tech availability have not been established. Only the Pt100 description above is published as a verified designation; please confirm the others with the technical team.</p>
+          <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <button
+              type="button"
+              onClick={() => toggleSection("pt100")}
+              aria-expanded={openSection === "pt100"}
+              aria-controls="pt100-types-panel"
+              className="flex w-full items-center justify-between gap-4 p-6 text-left transition hover:bg-slate-50 md:p-8"
+            >
+              <span>
+                <span className="block text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Explore sensor configurations</span>
+                <span role="heading" aria-level="2" className="mt-2 block text-2xl font-semibold text-slate-950 md:text-3xl">PT100 Temperature Sensors</span>
+                <span className="mt-2 block text-sm leading-6 text-slate-600">Open to compare 2-wire, 3-wire and 4-wire connections.</span>
+              </span>
+              <ChevronDown className={`shrink-0 text-amber-700 transition-transform duration-300 ${openSection === "pt100" ? "rotate-180" : ""}`} />
+            </button>
+            <AnimatedPanel id="pt100-types-panel" open={openSection === "pt100"}>
+              <div className="space-y-4 px-6 pb-6 md:px-8 md:pb-8">
+                <p className="text-sm leading-7 text-slate-600">
+                  A Pt100 element has a nominal resistance of 100 Ω at 0 °C. These are wiring configurations for the same sensor type, not different platinum elements; the connection affects how lead resistance is handled.
+                </p>
+                <div className="grid gap-3 lg:grid-cols-3">
+                  {pt100Types.map((item) => {
+                    const itemId = `pt100-${item.title.replaceAll(" ", "-")}`;
+                    const isOpen = openType === itemId;
+                    return (
+                      <article key={item.title} className="rounded-xl border border-slate-200 bg-slate-50">
+                        <button
+                          type="button"
+                          onClick={() => toggleType(itemId)}
+                          aria-expanded={isOpen}
+                          aria-controls={`${itemId}-details`}
+                          className="flex w-full items-center justify-between gap-3 p-4 text-left"
+                        >
+                          <span role="heading" aria-level="3" className="text-lg font-bold text-slate-950">{item.title}</span>
+                          <ChevronDown className={`shrink-0 text-amber-700 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} size={18} />
+                        </button>
+                        <AnimatedPanel id={`${itemId}-details`} open={isOpen}>
+                          <div className="space-y-4 px-4 pb-4">
+                            <p className="text-sm leading-7 text-slate-700">{item.description}</p>
+                            <Pt100WiringDiagram title={item.title} wires={item.wires} />
+                          </div>
+                        </AnimatedPanel>
+                      </article>
+                    );
+                  })}
+                </div>
+                <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6">
+                  <h3 className="flex items-center gap-2 font-bold"><Info size={18} /> Designations to confirm before listing</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-700">Pt50, Pt200 and Pt500 are shown here only as unverified terms from the brief. They may refer to nominal platinum resistance values at a reference temperature in some product contexts, but their exact meaning, standard, curve and Q-Tech availability have not been established. Only the Pt100 description above is published as a verified designation; please confirm the others with the technical team.</p>
+                </div>
+              </div>
+            </AnimatedPanel>
+          </section>
+        </div>
       </div>
     </section>
 
@@ -199,6 +354,7 @@ const MadeInPakistan = () => (
       </details>
     </section>
   </main>
-);
+  );
+};
 
 export default MadeInPakistan;
