@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import { ArrowRight, ChevronDown, Factory, Info } from "lucide-react";
+import { ArrowRight, ChevronDown, Info } from "lucide-react";
 import researchSources from "./data/researchSources";
 
 const thermocoupleTypes = [
@@ -135,22 +135,7 @@ const MadeInPakistan = () => {
 
   return (
   <main className="min-h-screen bg-slate-50 text-slate-900">
-    <section className="relative overflow-hidden bg-slate-950 px-5 py-20 text-white md:px-8 md:py-28">
-      <div className="absolute -right-20 -top-28 h-96 w-96 rounded-full border-[44px] border-white/5" />
-      <div className="relative mx-auto max-w-6xl">
-        <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-amber-400">
-          <Factory size={17} /> Local manufacturing range
-        </p>
-        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">Made in Pakistan</h1>
-        <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-          Thermocouple and resistance-temperature products, plus temperature and pressure transmitters, are presented here as the locally manufactured range requested for Q-Tech.
-        </p>
-        <p className="mt-5 max-w-3xl rounded-lg border border-amber-300/30 bg-amber-300/10 p-4 text-sm leading-6 text-amber-100">
-          Manufacturing status, exact product availability, approved specifications and any conformity claims must be checked with the Q-Tech technical team before publication as product commitments.
-        </p>
-      </div>
-    </section>
-
+    <h1 className="sr-only">Made in Pakistan</h1>
     <section className="bg-white px-5 py-16 md:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="space-y-5">
