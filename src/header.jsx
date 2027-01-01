@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import ProductsMenu from "./productsMenu";
 
 const Header = () => {
@@ -95,6 +95,37 @@ const Header = () => {
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
+
+      <section
+        aria-labelledby="food-grade-heading"
+        className="border-t border-white/10 bg-slate-900 px-5 py-5 md:px-8 md:py-6"
+      >
+        <div className="mx-auto grid max-w-[1440px] items-center gap-5 sm:grid-cols-[150px_1fr]">
+          <img
+            src="/assets/industrial/food-grade-lubricant.svg"
+            alt="Unbranded illustration of a lubricant container"
+            className="hidden h-28 w-full rounded-xl object-cover sm:block"
+          />
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-400">
+              Industrial maintenance
+            </p>
+            <h2 id="food-grade-heading" className="mt-1 text-xl font-semibold text-white md:text-2xl">
+              Food Grade Lubricants
+            </h2>
+            <p className="mt-1 text-sm leading-6 text-slate-300">
+              Select for equipment compatibility, operating conditions and applicable site requirements.
+            </p>
+            <Link
+              to="/food-grade-lubricants"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-amber-400 transition hover:text-white"
+            >
+              Explore the range <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {mobileOpen && (
         <nav className="absolute inset-x-0 top-[112px] border-t border-white/10 bg-slate-950 px-5 py-5 shadow-2xl lg:hidden">
