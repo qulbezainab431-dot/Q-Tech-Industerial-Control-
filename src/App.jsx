@@ -90,7 +90,7 @@ const App = () => {
         <Route path="/made-in-pakistan" element={<><MadeInPakistan /><Footer /></>} />
         <Route path="/food-grade-lubricants" element={<><FoodGradeLubricants /><Footer /></>} />
         <Route path="/calibration" element={<ServicePage title="Calibration Services" />} />
-        <Route path="/inspection" element={<ServicePage title="Inspection Services" />} />
+        <Route path="/inspection" element={<Navigate to="/food-grade-lubricants" replace />} />
         <Route path="/automation" element={<ServicePage title="Automation Innovation" />} />
         <Route path="/privacy" element={<LegalPage title="Privacy Policy" />} />
         <Route path="/terms" element={<LegalPage title="Terms of Use" />} />

@@ -3,7 +3,7 @@ const Header = () => {
   const navItems = [
     "Products",
     "Calibration Services",
-    "Inspection Services",
+    "Food Grade Lubricants",
     "Automation Innovation",
     "Contact Us",
     "About Us",

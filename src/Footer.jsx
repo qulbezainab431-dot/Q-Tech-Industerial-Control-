@@ -33,13 +33,11 @@ const Footer = () => {
     { label: "Made in Pakistan", to: "/made-in-pakistan" },
     { label: "Food Grade Lubricants", to: "/food-grade-lubricants" },
     { label: "Calibration Services", to: "/calibration" },
-    { label: "Inspection Services", to: "/inspection" },
     { label: "Automation Innovation", to: "/automation" },
   ];
 
   const services = [
     { label: "Calibration", to: "/calibration" },
-    { label: "Inspection", to: "/inspection" },
     { label: "Pressure Transmitters", to: "/products/Pressure%20Transmitters" },
     { label: "Thermocouples & PT100", to: "/products/Thermocouples%20%26%20PT100" },
     { label: "Automation", to: "/automation" },

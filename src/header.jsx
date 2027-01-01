@@ -11,7 +11,7 @@ const Header = () => {
 
   const navItems = [
     { name: "Calibration Services", path: "/calibration" },
-    { name: "Inspection Services", path: "/inspection" },
+    { name: "Food Grade Lubricants", path: "/food-grade-lubricants" },
     { name: "Automation Innovation", path: "/automation" },
     { name: "Contact Us", path: "/contact" },
     { name: "About Us", path: "/about" },
@@ -114,7 +114,6 @@ const Header = () => {
             Products
           </Link>
           <Link to="/made-in-pakistan" onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold text-amber-300">Made in Pakistan</Link>
-          <Link to="/food-grade-lubricants" onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold text-amber-300">Food Grade Lubricants</Link>
           {navItems.map((item) => (
             <Link
               key={item.name}

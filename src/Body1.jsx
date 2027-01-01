@@ -70,7 +70,7 @@ const Body1 = () => {
             <span className="block text-amber-400"> demanding industries.</span>
           </h1>
           <p className="mt-7 max-w-2xl text-base leading-7 text-slate-200 md:text-lg md:leading-8">
-            Reliable instrumentation, calibration, inspection and automation
+            Reliable instrumentation, calibration and automation
             solutions engineered to keep your operations accurate and efficient.
           </p>
 
