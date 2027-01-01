@@ -2,38 +2,34 @@ import { useNavigate } from "react-router-dom";
 
 const cards = [
   {
-    image: "https://br.omega.com/omegaFiles/Temperature/images/HH90_m.jpg",
-    title: "THERMOMETER",
-    category: "Humidity & Temperature Devices",
+    image: "/assets/industrial/pressure-transmitter.svg",
+    title: "PRESSURE TRANSMITTERS",
+    category: "Pressure Transmitters",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=85",
-    title: "TRANSMITTER",
-    category: "Signal Converters",
+    image: "/assets/industrial/portable-flow-meter.svg",
+    title: "PORTABLE FLOW METERS",
+    category: "Portable Flow Meters",
   },
   {
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjoyM2DuxO5eL0dkGbmiP-RHXmsPIC-XUucL92sk5h5GK_8L50qD9HoYQ&s=10",
-    title: "SENSOR",
-    category: "Sensors",
+    image: "/assets/industrial/thermocouple.svg",
+    title: "THERMOCOUPLES & PT100",
+    category: "Thermocouples & PT100",
   },
   {
-    image:
-      "https://powerhouseexpress.com.pk/cdn/shop/files/smart-sensor-as-807-temperature-humidity-meter_5ef4005a-0b15-4e60-94b5-742a1c1f1ebb.webp?v=1751330483&width=533",
-    title: "HUMIDITY & TEMPERATURE DEVICES",
-    category: "Humidity & Temperature Devices",
+    image: "/assets/industrial/pt100.svg",
+    title: "DIGITAL TEMPERATURE SENSORS",
+    category: "Digital Temperature Sensors",
   },
   {
-    image: "https://www.mmthailand.com/wp-content/uploads/2024/08/4-22.jpg",
-    title: "TC & RT CABLES",
-    category: "TC and RT Cables",
-  },
-  {
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYIzOa47C14mm7mf_7K-oJXIETHfdR4ltQVHlXAayxqA&s=10",
+    image: "/assets/industrial/signal-converter.svg",
     title: "SIGNAL CONVERTERS",
     category: "Signal Converters",
+  },
+  {
+    image: "/assets/industrial/temperature-transmitter.svg",
+    title: "TM TRANSMITTERS",
+    category: "TM Transmitters",
   },
 ];
 
@@ -57,6 +53,9 @@ const Grid = () => {
             accuracy, durability and dependable performance.
           </p>
         </div>
+        <p className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-slate-700">
+          Pending confirmation: Signal Converter versus Temperature Transmitter category naming, and whether “thermometer order” means an enquiry or an online ordering feature. No thermometer ordering workflow has been added.
+        </p>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((card, index) => (
@@ -66,10 +65,10 @@ const Grid = () => {
             onClick={() =>
               navigate(`/products/${encodeURIComponent(card.category)}`)
             }
-            className="group relative flex h-[280px] items-end overflow-hidden rounded-lg bg-cover bg-center text-left shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
-            style={{ backgroundImage: `url(${card.image})` }}
+            className="group relative flex min-h-[300px] items-end overflow-hidden rounded-lg bg-slate-200 text-left shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
             aria-label={`Explore ${card.title}`}
           >
+            <img src={card.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
             <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(2,6,23,.92)_0%,rgba(2,6,23,.05)_72%)] transition duration-500 group-hover:bg-[linear-gradient(0deg,rgba(2,6,23,.96)_0%,rgba(2,6,23,.18)_72%)]" />
             <div className="relative z-10 w-full p-7">
               <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-400">
@@ -84,6 +83,16 @@ const Grid = () => {
             </div>
           </button>
         ))}
+        </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <button type="button" onClick={() => navigate("/made-in-pakistan")} className="flex items-center justify-between gap-4 rounded-xl bg-slate-950 p-6 text-left text-white transition hover:bg-slate-800">
+            <span><span className="block text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Local range</span><span className="mt-2 block text-xl font-semibold">Made in Pakistan</span></span>
+            <span aria-hidden="true" className="text-2xl text-amber-400">→</span>
+          </button>
+          <button type="button" onClick={() => navigate("/food-grade-lubricants")} className="flex items-center justify-between gap-4 rounded-xl border border-slate-300 bg-white p-6 text-left text-slate-950 transition hover:border-amber-400">
+            <span><span className="block text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Industrial maintenance</span><span className="mt-2 block text-xl font-semibold">Food Grade Lubricants</span></span>
+            <span aria-hidden="true" className="text-2xl text-amber-700">→</span>
+          </button>
         </div>
       </div>
     </section>

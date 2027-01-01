@@ -8,6 +8,8 @@ import About from "./About";
 import Contact from "./Contact";
 import CategoryPage from "./CategoryPage";
 import ProductDetail from "./ProductDetail";
+import MadeInPakistan from "./MadeInPakistan";
+import FoodGradeLubricants from "./FoodGradeLubricants";
 
 const ServicePage = ({ title }) => (
   <>
@@ -85,6 +87,8 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<><About /><Footer /></>} />
         <Route path="/contact" element={<><Contact /><Footer /></>} />
+        <Route path="/made-in-pakistan" element={<><MadeInPakistan /><Footer /></>} />
+        <Route path="/food-grade-lubricants" element={<><FoodGradeLubricants /><Footer /></>} />
         <Route path="/calibration" element={<ServicePage title="Calibration Services" />} />
         <Route path="/inspection" element={<ServicePage title="Inspection Services" />} />
         <Route path="/automation" element={<ServicePage title="Automation Innovation" />} />
@@ -92,7 +96,7 @@ const App = () => {
         <Route path="/terms" element={<LegalPage title="Terms of Use" />} />
         <Route path="/products/:category" element={<CategoryPage />} />
         <Route path="/products/:category/:item" element={<ProductDetail />} />
-        <Route path="/products" element={<Navigate to="/products/Humidity%20%26%20Temperature%20Devices" replace />} />
+        <Route path="/products" element={<Navigate to="/products/Pressure%20Transmitters" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

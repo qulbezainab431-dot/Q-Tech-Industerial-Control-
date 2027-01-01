@@ -1,70 +1,109 @@
-const commonFeatures = [
-  "Industrial-grade construction",
-  "Reliable long-term operation",
-  "Easy system integration",
-  "Technical support available",
-];
-
-const makeProduct = (id, name, image, description, features = commonFeatures, applications) => ({
+const product = (id, name, image, description, details = {}) => ({
   id,
   name,
   image,
   description,
-  features,
-  applications,
+  features: details.features || [],
+  applications: details.applications || [],
+  specifications: details.specifications || [],
+  source: details.source || "",
 });
 
 const products = {
   "Control Devices": [
-    makeProduct(101, "Digital Temperature Controller", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=85", "A precise controller for monitoring and regulating industrial temperature processes.", undefined, ["Manufacturing", "Furnaces", "Process control"]),
-    makeProduct(102, "PID Process Controller", "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85", "Programmable PID control for stable regulation of pressure, temperature and process variables."),
-    makeProduct(103, "Programmable Logic Controller", "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85", "Flexible automation control for machinery, sensors and industrial equipment."),
-    makeProduct(104, "Motor and Load Controller", "https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=85", "Reliable control equipment for industrial motors and connected loads."),
+    product(101, "Digital Temperature Controller", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=85", "A controller for monitoring and regulating industrial temperature processes."),
+    product(102, "PID Process Controller", "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85", "Programmable PID control for stable regulation of process variables."),
+    product(103, "Programmable Logic Controller", "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85", "Flexible automation control for machinery, sensors and industrial equipment."),
   ],
   "Signal Converters": [
-    makeProduct(201, "Signal Isolator", "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85", "Provides electrical isolation and clean signal transmission between industrial devices.", undefined, ["Control panels", "Sensors", "PLC systems"]),
-    makeProduct(202, "Universal Signal Transmitter", "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=85", "Converts and transmits standard process signals across industrial measurement systems."),
-    makeProduct(203, "Loop Powered Converter", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=85", "Compact signal conversion powered directly from the instrument loop."),
-    makeProduct(204, "Frequency Signal Converter", "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85", "Accurate frequency signal conditioning for measurement and automation networks."),
+    product(201, "Signal Isolator", "/assets/industrial/signal-converter.svg", "Provides electrical isolation and signal conditioning between compatible industrial devices.", {
+      applications: ["Control panels", "Sensor interfaces", "PLC systems"],
+      specifications: ["Input, output, isolation rating and supply: select by model; confirm before ordering."],
+    }),
+    product(202, "Temperature Transmitter", "/assets/industrial/temperature-transmitter.svg", "Converts a compatible temperature sensor signal into a standardized output for a control or monitoring system.", {
+      applications: ["Process monitoring", "Control panels", "Industrial automation"],
+      specifications: [
+        "Category choice is pending Q-Tech confirmation: Signal Converter or Temperature Transmitter.",
+        "Sensor input, output protocol, accuracy and range are model-dependent; confirm against the selected datasheet.",
+      ],
+    }),
   ],
-  "Data Loggers": [
-    makeProduct(301, "Temperature Data Logger", "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85", "Records temperature readings with stable timing for analysis and reporting.", undefined, ["Cold storage", "Laboratories", "Production"]),
-    makeProduct(302, "Humidity Data Logger", "https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=85", "Monitors environmental humidity and temperature over time."),
-    makeProduct(303, "Multi-Channel Data Logger", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=85", "Collects measurements from multiple sensors through a single logging system."),
-    makeProduct(304, "Digital Process Recorder", "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85", "Visual display and recording for key production process parameters."),
+  "Pressure Transmitters": [
+    product(301, "WIKA A-10 Pressure Sensor", "/assets/industrial/pressure-transmitter.svg", "WIKA describes its A-10 as a pressure sensor for industrial environments. Available measuring ranges and configuration depend on the selected variant; consult the official product page and datasheet.", {
+      features: ["Pressure sensor for industrial applications", "Gauge, vacuum and absolute pressure versions are described by WIKA", "Variant-specific measuring ranges and connections"],
+      applications: ["Industrial machinery", "Process measurement", "Pressure monitoring"],
+      specifications: ["Exact range, output, accuracy, process connection and wetted materials: confirm using the selected WIKA A-10 variant and datasheet."],
+      source: "https://www.wika.com/en-gb/a_10.WIKA",
+    }),
+    product(302, "Industrial Pressure Transmitter", "/assets/industrial/pressure-transmitter.svg", "A pressure transmitter converts pressure at its sensing element into an electrical output for an instrument, controller or monitoring system. Configure to the application and verify all model-specific ratings.", {
+      applications: ["Pipelines and vessels", "Hydraulic systems", "Process control"],
+      specifications: ["Pressure range, output, accuracy, connection and media compatibility: to be confirmed for the selected model."],
+    }),
   ],
-  "Humidity & Temperature Devices": [
-    makeProduct(401, "Digital Thermometer", "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85", "A clear, responsive digital thermometer for industrial temperature measurement.", undefined, ["Industrial process", "HVAC", "Laboratories"]),
-    makeProduct(402, "Infrared Thermometer", "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=85", "Non-contact temperature measurement for machinery and difficult-to-reach surfaces."),
-    makeProduct(403, "Industrial Temperature Sensor", "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85", "Durable sensing element for continuous temperature monitoring."),
-    makeProduct(404, "Digital Temperature Controller", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=85", "Displays and controls temperature within a configured set point range."),
-    makeProduct(405, "Temperature Data Logger", "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85", "Portable logging solution for temperature monitoring and validation."),
-    makeProduct(406, "Digital Humidity Meter", "https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=85", "Measures relative humidity and ambient temperature for environmental control."),
+  "Portable Flow Meters": [
+    product(401, "Portable Flow Meter", "/assets/industrial/portable-flow-meter.svg", "A portable flow-measurement instrument for field checks and temporary monitoring. Measurement technology and compatibility depend on the selected meter and the pipe/process.", {
+      applications: ["Field diagnostics", "Process surveys", "Temporary flow checks"],
+      specifications: ["Measurement principle, pipe range, fluid compatibility, accuracy and included accessories: confirm by model."],
+    }),
   ],
-  "Sensors": [
-    makeProduct(501, "Industrial Temperature Sensor", "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85", "Accurate sensor for demanding industrial temperature applications.", undefined, ["Machinery", "HVAC", "Production"]),
-    makeProduct(502, "Proximity Sensor", "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85", "Detects nearby objects to support position sensing and automation."),
-    makeProduct(503, "Industrial Pressure Sensor", "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=85", "Monitors fluid or gas pressure in industrial process systems."),
-    makeProduct(504, "Humidity Sensor", "https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=85", "Provides dependable relative humidity measurement for control applications."),
+  "Thermocouples & PT100": [
+    product(501, "Thermocouple Assemblies", "/assets/industrial/thermocouple.svg", "A thermocouple uses the voltage generated at the junction of dissimilar conductors to indicate temperature. Common standardized letter designations include Types B, E, J, K, N, R, S and T; suitability depends on the materials and application.", {
+      features: ["Junction and thermoelement wires", "Insulation and protective sheath selected for the environment", "Available in grounded, ungrounded or exposed-junction constructions when specified"],
+      applications: ["Furnaces and kilns", "Process equipment", "Temperature testing"],
+      specifications: ["Thermocouple type, sheath material, diameter, insertion length, junction, termination and calibrated range: confirm for each build."],
+      source: "https://its90.nist.gov/",
+    }),
+    product(502, "Mineral-Insulated Thermocouple", "/assets/industrial/mineral-insulated-thermocouple.svg", "A mineral-insulated construction places thermoelement conductors inside compacted mineral insulation and a metal sheath. The sheath alloy, diameter and sensor type must be selected for the process.", {
+      features: ["Metal-sheathed construction", "Compact mineral insulation around the conductors", "Bendability and performance depend on sheath size and construction"],
+      applications: ["Industrial furnaces", "Process lines", "Locations needing a sheathed probe"],
+      specifications: ["Type, sheath alloy, diameter, length, junction and temperature limits: manufacturer configuration required."],
+    }),
+    product(503, "High-Temperature Thermocouple", "/assets/industrial/thermocouple.svg", "Thermocouples for elevated-temperature service require a suitable thermoelement type, protection tube and installation design. No single temperature limit applies to every construction.", {
+      applications: ["Furnaces", "Heat-treatment equipment", "High-temperature process monitoring"],
+      specifications: ["Type, protection tube, atmosphere, maximum operating temperature and service life: verify with the manufacturer for the application."],
+    }),
+    product(504, "PT100 Temperature Sensor", "/assets/industrial/pt100.svg", "A Pt100 is a platinum resistance temperature detector with a nominal resistance of 100 ohms at 0 °C. Temperature is inferred from the change in platinum resistance; the sensor assembly and wiring determine the installed performance.", {
+      features: ["Platinum resistance element", "2-, 3- and 4-wire connection options", "Probe assembly can be selected for the process"],
+      applications: ["Process temperature measurement", "Plant equipment", "Laboratory and utility systems"],
+      specifications: ["Element class, temperature range, probe construction, sheath, insertion length and connection: confirm from the selected datasheet."],
+      source: "https://www.wika.com/en-gb/tr10_b.WIKA",
+    }),
+  ],
+  "Digital Temperature Sensors": [
+    product(601, "Maxwell Temperature Sensors", "/assets/industrial/pt100.svg", "Brand listing requested for Maxwell. Confirm the official brand spelling, product range, image rights and available models before publication."),
+    product(602, "Odel Temperature Sensors", "/assets/industrial/pt100.svg", "Brand name shown as supplied in the brief. Official spelling, product range, image rights and available models require confirmation."),
+  ],
+  "TM Transmitters": [
+    product(701, "Honeywell Temperature Transmitters", "/assets/industrial/temperature-transmitter.svg", "Honeywell brand requested for the temperature transmitter range. Product models and any supply or distribution relationship must be confirmed.", {
+      source: "https://process.honeywell.com/us/en/products/measurement-instrumentation",
+    }),
+    product(702, "Rosemount Temperature Transmitters", "/assets/industrial/temperature-transmitter.svg", "Rosemount brand requested for the temperature transmitter range. Confirm the required model and local availability with the manufacturer.", {
+      source: "https://www.emerson.com/en-us/automation/measurement-instrumentation/temperature-measurement",
+    }),
+    product(703, "Endress+Hauser Temperature Transmitters", "/assets/industrial/temperature-transmitter.svg", "Endress+Hauser brand requested for the temperature transmitter range. Confirm the required model and local availability with the manufacturer.", {
+      source: "https://www.endress.com/en/field-instruments-overview/temperature-measurement-thermometers-transmitters",
+    }),
   ],
   "TC and RT Cables": [
-    makeProduct(601, "Thermocouple Extension Cable", "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85", "Temperature measurement cable designed for thermocouple extension runs.", undefined, ["Furnaces", "Kilns", "Process systems"]),
-    makeProduct(602, "RTD Extension Cable", "https://images.unsplash.com/photo-1545987796-200677ee1011?auto=format&fit=crop&w=900&q=85", "Low-noise cable for connecting RTD temperature sensors."),
-    makeProduct(603, "Compensating Cable", "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85", "Cable assembly intended to preserve thermocouple signal accuracy."),
-    makeProduct(604, "Shielded Instrument Cable", "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85", "Shielded wiring for stable measurement signal transmission."),
+    product(801, "Thermocouple Extension Cable", "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85", "Cable selected to match a thermocouple type and its installation environment."),
+    product(802, "RTD Extension Cable", "https://images.unsplash.com/photo-1545987796-200677ee1011?auto=format&fit=crop&w=900&q=85", "Cable for connecting resistance temperature sensors to compatible instrumentation."),
   ],
   "Utility Software": [
-    makeProduct(701, "Industrial Monitoring Software", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85", "Visual monitoring software for connected industrial instruments.", undefined, ["Operations", "Quality", "Reporting"]),
-    makeProduct(702, "Device Configuration Software", "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85", "Configure parameters and communication settings for supported devices."),
-    makeProduct(703, "Process Data Management", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85", "Organize and review logged measurements for operational decisions."),
-    makeProduct(704, "Control and Diagnostics Software", "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85", "Supports setup, diagnostics and monitoring of automation systems."),
+    product(901, "Industrial Monitoring Software", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85", "Monitoring software for connected industrial instruments."),
+    product(902, "Device Configuration Software", "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85", "Configuration software for supported devices."),
   ],
   "SEMM Instruments": [
-    makeProduct(801, "Precision Measurement Instrument", "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85", "Professional measurement instrument for industrial and laboratory use.", undefined, ["Calibration", "Inspection", "Quality control"]),
-    makeProduct(802, "Digital Monitoring Instrument", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=85", "Digital display instrument for continuous measurement monitoring."),
-    makeProduct(803, "Industrial Testing Instrument", "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=85", "Supports field testing and verification of industrial equipment."),
-    makeProduct(804, "Portable Calibration Instrument", "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85", "Portable device for on-site calibration and performance checks."),
+    product(1001, "Precision Measurement Instrument", "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85", "Measurement instrument for industrial and laboratory use."),
   ],
+};
+
+export const categoryAliases = {
+  "Data Loggers": "Pressure Transmitters",
+  "Digital Thermometers": "Pressure Transmitters",
+  "Humidity & Temperature Devices": "Portable Flow Meters",
+  "Industrial Instruments": "Thermocouples & PT100",
+  "Digital Temperature Sensor": "Digital Temperature Sensors",
+  "Sensors": "Digital Temperature Sensors",
 };
 
 export default products;

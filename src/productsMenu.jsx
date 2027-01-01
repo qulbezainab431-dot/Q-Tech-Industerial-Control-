@@ -11,7 +11,10 @@ import {
   Wrench,
   FlaskConical,
   ArrowUpRight,
+  Gauge,
+  Waves,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const ProductsMenu = () => {
   const navigate = useNavigate();
@@ -41,39 +44,37 @@ const ProductsMenu = () => {
       ],
     },
     {
-      name: "Data Loggers",
-      icon: Database,
-      description: "Solutions for recording and monitoring industrial data.",
+      name: "Pressure Transmitters",
+      icon: Gauge,
+      description: "Pressure sensors and transmitters; confirm model-specific ranges and connections.",
       items: [
-        "Temperature Data Loggers",
-        "Humidity Data Loggers",
-        "Multi-Channel Data Loggers",
-        "Digital Data Recorders",
+        "WIKA A-10 Pressure Sensor",
+        "Industrial Pressure Transmitters",
       ],
     },
     {
-      name: "Humidity & Temperature Devices",
+      name: "Portable Flow Meters",
+      icon: Waves,
+      description: "Portable field instruments; measurement method and suitability depend on the selected model.",
+      items: ["Portable Flow Meter"],
+    },
+    {
+      name: "Thermocouples & PT100",
       icon: Thermometer,
-      description: "Devices for measuring and monitoring temperature and humidity.",
-      items: [
-        "Digital Thermometers",
-        "Infrared Thermometers",
-        "Industrial Temperature Sensors",
-        "Digital Temperature Controllers",
-        "Temperature Data Loggers",
-        "Humidity Meters",
-      ],
+      description: "Temperature sensors, including thermocouple assemblies and platinum resistance sensors.",
+      items: ["Thermocouples", "Mineral-Insulated Thermocouples", "High-Temperature Thermocouples", "PT100 Sensors"],
     },
     {
-      name: "Sensors",
+      name: "Digital Temperature Sensors",
       icon: Scan,
-      description: "Industrial sensors for accurate measurement and detection.",
-      items: [
-        "Temperature Sensors",
-        "Proximity Sensors",
-        "Pressure Sensors",
-        "Humidity Sensors",
-      ],
+      description: "Brand listings requested for Maxwell and Odel; spellings and models require confirmation.",
+      items: ["Maxwell (confirmation pending)", "Odel (confirmation pending)"],
+    },
+    {
+      name: "TM Transmitters",
+      icon: Database,
+      description: "Temperature transmitter brands requested in the brief.",
+      items: ["Honeywell", "Rosemount", "Endress+Hauser"],
     },
     {
       name: "TC and RT Cables",
@@ -117,7 +118,7 @@ const ProductsMenu = () => {
   };
 
   return (
-    <div className="absolute left-0 top-full z-50 w-[850px] overflow-hidden rounded-xl border border-gray-200 bg-white text-black shadow-2xl">
+    <div className="absolute left-0 top-full z-50 w-[850px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-gray-200 bg-white text-black shadow-2xl">
 
       <div className="grid grid-cols-5">
 
@@ -200,13 +201,8 @@ const ProductsMenu = () => {
       </div>
 
       <div className="flex items-center justify-between bg-black px-6 py-4 text-white">
-        <p className="text-sm">
-          Q-Tech Industrial Control
-        </p>
-
-        <p className="text-xs text-gray-400">
-          Industrial Solutions & Technology
-        </p>
+        <Link to="/made-in-pakistan" onClick={() => setActiveCategory(0)} className="text-sm font-semibold text-amber-300 hover:text-white">Made in Pakistan</Link>
+        <Link to="/food-grade-lubricants" className="text-sm font-semibold text-slate-200 hover:text-amber-300">Food Grade Lubricants</Link>
       </div>
 
     </div>

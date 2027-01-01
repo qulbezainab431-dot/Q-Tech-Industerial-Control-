@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title desc">
+  <title id="title">Temperature transmitter illustration</title>
+  <desc id="desc">Original illustration of a temperature transmitter head with a sensor probe.</desc>
+  <rect width="720" height="480" rx="28" fill="#eef3f7"/>
+  <path d="M0 390h720v90H0z" fill="#dfe7ed"/>
+  <g stroke="#24384b" stroke-width="8" stroke-linejoin="round">
+    <circle cx="360" cy="190" r="93" fill="#dce5eb"/>
+    <circle cx="360" cy="190" r="68" fill="#f8fafc"/>
+    <rect x="321" y="157" width="78" height="66" rx="9" fill="#24384b"/>
+    <path d="M360 283v84h20" fill="none" stroke="#667f90" stroke-width="18" stroke-linecap="round"/>
+    <path d="M315 113h90" stroke="#f4b740" stroke-width="7"/>
+    <circle cx="323" cy="190" r="5" fill="#f4b740"/>
+    <circle cx="397" cy="190" r="5" fill="#f4b740"/>
+  </g>
+  <text x="360" y="437" text-anchor="middle" fill="#33485a" font-family="Arial,sans-serif" font-size="19" font-weight="700">Illustrative transmitter — model-specific input/output</text>
+</svg>

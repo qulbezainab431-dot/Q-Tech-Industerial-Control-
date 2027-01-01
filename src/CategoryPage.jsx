@@ -1,13 +1,21 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import products from "./data/products";
+import products, { categoryAliases } from "./data/products";
 
 const CategoryPage = () => {
   const { category } = useParams();
 
-  const categoryName = decodeURIComponent(category).replaceAll("-", " ");
-
+  const requestedCategory = decodeURIComponent(category || "").replaceAll("-", " ");
+  const categoryName = categoryAliases[requestedCategory] || requestedCategory;
   const categoryProducts = products[categoryName] || [];
+  const categoryDescriptions = {
+    "Signal Converters": "Signal conditioning products. The brief leaves open whether the replaced thermometer category should be labelled Signal Converter or Temperature Transmitter; that classification is pending Q-Tech confirmation.",
+    "Pressure Transmitters": "Pressure measurement products and model-specific information. Confirm each range, connection and wetted material against its approved datasheet.",
+    "Portable Flow Meters": "Portable measurement instruments for field checks. Product compatibility and performance depend on meter technology and process conditions.",
+    "Thermocouples & PT100": "Temperature sensors, including thermocouple assemblies and platinum resistance sensors.",
+    "Digital Temperature Sensors": "Brand listings requested for Maxwell and Odel; spelling and model availability remain to be confirmed.",
+    "TM Transmitters": "Temperature transmitter brands requested: Honeywell, Rosemount and Endress+Hauser. No supply or distributor relationship is implied.",
+  };
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -28,8 +36,7 @@ const CategoryPage = () => {
           </h1>
 
           <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 md:text-base">
-            Explore professional industrial equipment selected for accuracy,
-            reliability and dependable operation.
+            {categoryDescriptions[categoryName] || "Explore industrial instruments for measurement, control and automation applications."}
           </p>
         </div>
       </section>
@@ -56,19 +63,20 @@ const CategoryPage = () => {
                 to={`/products/${encodeURIComponent(categoryName)}/${encodeURIComponent(product.name)}`}
                 className="group overflow-hidden rounded-xl bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl"
               >
-                <div className="h-64 overflow-hidden">
+                <div className="h-64 overflow-hidden bg-slate-100">
                   <img
                     src={product.image}
-                    alt={product.name}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+                    alt={`${product.name} illustration`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                 </div>
 
-                <div className="flex items-center justify-between p-6">
-                  <h3 className="text-xl font-bold capitalize">
-                    {product.name}
-                  </h3>
-
+                <div className="flex items-start justify-between gap-4 p-6">
+                  <div>
+                    <h3 className="text-xl font-bold">{product.name}</h3>
+                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{product.description}</p>
+                  </div>
                   <ArrowUpRight className="text-yellow-500" />
                 </div>
               </Link>
@@ -76,9 +84,7 @@ const CategoryPage = () => {
 
           </div>
         ) : (
-          <p className="text-gray-600">
-            Products will be added soon.
-          </p>
+          <p className="rounded-xl border border-slate-200 bg-white p-6 text-gray-600">Product listings are being verified. Please contact Q-Tech for confirmed models and availability.</p>
         )}
 
       </section>

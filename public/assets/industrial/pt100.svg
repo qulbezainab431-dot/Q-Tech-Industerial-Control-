@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title desc">
+  <title id="title">PT100 resistance temperature detector illustration</title>
+  <desc id="desc">Original illustration of a platinum resistance probe and connection leads.</desc>
+  <rect width="720" height="480" rx="28" fill="#eef3f7"/>
+  <path d="M0 390h720v90H0z" fill="#dfe7ed"/>
+  <g stroke="#24384b" stroke-width="8" stroke-linejoin="round">
+    <path d="M195 212h300" stroke="#8b9ba6" stroke-width="28" stroke-linecap="round"/>
+    <path d="M492 194q48 18 0 36" fill="#c4d0d7" stroke="#24384b"/>
+    <rect x="126" y="171" width="87" height="82" rx="15" fill="#f8fafc"/>
+    <path d="M128 194H77M128 214H77M128 234H77" fill="none" stroke-width="5"/>
+  </g>
+  <path d="M473 212h20" stroke="#d78324" stroke-width="8"/>
+  <text x="165" y="146" text-anchor="middle" fill="#33485a" font-family="Arial,sans-serif" font-size="17">lead wires</text>
+  <text x="511" y="166" text-anchor="middle" fill="#33485a" font-family="Arial,sans-serif" font-size="17">platinum element</text>
+  <text x="360" y="437" text-anchor="middle" fill="#33485a" font-family="Arial,sans-serif" font-size="19" font-weight="700">Illustrative RTD probe — confirm element design</text>
+</svg>

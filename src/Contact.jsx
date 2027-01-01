@@ -352,7 +352,7 @@ const Contact = () => {
         </p>
 
         <Link
-          to="/products/Humidity%20%26%20Temperature%20Devices"
+          to="/products"
           className="mt-8 inline-flex items-center gap-3 rounded-md bg-black px-8 py-4 font-bold text-white transition hover:bg-white hover:text-black"
         >
           Explore Products

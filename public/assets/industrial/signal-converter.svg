@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title desc">
+  <title id="title">Signal converter illustration</title>
+  <desc id="desc">Original illustration of a DIN-rail signal conditioner with terminal points.</desc>
+  <rect width="720" height="480" rx="28" fill="#eef3f7"/>
+  <path d="M0 390h720v90H0z" fill="#dfe7ed"/>
+  <path d="M94 339h532" stroke="#8999a5" stroke-width="24" stroke-linecap="round"/>
+  <g stroke="#24384b" stroke-width="8" stroke-linejoin="round">
+    <path d="M269 104h182l29 46v164H240V150z" fill="#f8fafc"/>
+    <path d="M269 104v55h182v-55" fill="#dce5eb"/>
+    <rect x="293" y="185" width="134" height="73" rx="10" fill="#24384b"/>
+    <path d="M261 133h-35v35h35m198-35h35v35h-35" fill="#c3ced6"/>
+    <path d="M264 293h-24v38m216-38h24v38" fill="none"/>
+  </g>
+  <circle cx="319" cy="221" r="9" fill="#f4b740"/>
+  <circle cx="360" cy="221" r="9" fill="#f4b740"/>
+  <circle cx="401" cy="221" r="9" fill="#f4b740"/>
+  <text x="360" y="437" text-anchor="middle" fill="#33485a" font-family="Arial,sans-serif" font-size="19" font-weight="700">Illustrative DIN-rail module — verify model</text>
+</svg>

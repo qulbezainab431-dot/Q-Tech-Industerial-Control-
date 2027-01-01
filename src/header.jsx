@@ -26,20 +26,20 @@ const Header = () => {
 
   return (
     <header className="relative z-50 border-b border-white/10 bg-slate-950 text-white">
-      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-6 px-5 md:px-8">
+      <div className="mx-auto flex h-[92px] max-w-[1440px] items-center justify-between gap-6 px-5 md:px-8">
 
         <Link to="/" className="flex shrink-0 items-center gap-3">
           <img
             src="/q tech logo.jpeg"
             alt="Q-Tech Industrial Control Logo"
-            className="h-12 w-12 rounded-full border border-white/10 object-cover"
+            className="h-16 w-16 rounded-full border border-white/10 object-cover"
           />
 
           <div>
-            <h1 className="text-base font-bold leading-tight md:text-xl">
+            <h1 className="text-lg font-bold leading-tight md:text-2xl">
               Q-Tech
             </h1>
-            <p className="hidden text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400 sm:block">
+            <p className="hidden text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400 sm:block">
               Industrial Control
             </p>
           </div>
@@ -98,7 +98,7 @@ const Header = () => {
       </div>
 
       {mobileOpen && (
-        <nav className="absolute inset-x-0 top-[76px] border-t border-white/10 bg-slate-950 px-5 py-5 shadow-2xl lg:hidden">
+        <nav className="absolute inset-x-0 top-[92px] border-t border-white/10 bg-slate-950 px-5 py-5 shadow-2xl lg:hidden">
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
@@ -107,12 +107,14 @@ const Header = () => {
             Home
           </Link>
           <Link
-            to="/products/Humidity%20%26%20Temperature%20Devices"
+            to="/products/Pressure%20Transmitters"
             onClick={() => setMobileOpen(false)}
             className="block rounded-lg px-3 py-3 text-sm font-semibold text-slate-200"
           >
             Products
           </Link>
+          <Link to="/made-in-pakistan" onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold text-amber-300">Made in Pakistan</Link>
+          <Link to="/food-grade-lubricants" onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold text-amber-300">Food Grade Lubricants</Link>
           {navItems.map((item) => (
             <Link
               key={item.name}

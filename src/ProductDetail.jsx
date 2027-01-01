@@ -1,16 +1,17 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CheckCircle } from "lucide-react";
-import products from "./data/products";
+import products, { categoryAliases } from "./data/products";
 
 const ProductDetail = () => {
   const { category, item } = useParams();
 
-  const productName = decodeURIComponent(item).replaceAll("-", " ");
-  const categoryName = decodeURIComponent(category).replaceAll("-", " ");
+  const productName = decodeURIComponent(item || "");
+  const requestedCategory = decodeURIComponent(category || "");
+  const categoryName = categoryAliases[requestedCategory] || requestedCategory;
 
   const categoryProducts = products[categoryName] || [];
   const productData = categoryProducts.find(
-    (product) => product.name.toLowerCase() === decodeURIComponent(item).replaceAll("-", " ").toLowerCase()
+    (product) => product.name.toLowerCase() === productName.toLowerCase()
   );
 
   const image = productData?.image ||
@@ -19,18 +20,9 @@ const ProductDetail = () => {
   const description = productData?.description ||
     "Discover our industrial product solutions, designed to support reliable performance and efficient industrial operations.";
 
-  const features = productData?.features || [
-    "Reliable industrial performance",
-    "Quality-focused design",
-    "Easy integration",
-    "Suitable for industrial applications"
-  ];
-
-  const applications = productData?.applications || [
-    "Industrial automation",
-    "Manufacturing",
-    "Process monitoring"
-  ];
+  const features = productData?.features || [];
+  const applications = productData?.applications || [];
+  const specifications = productData?.specifications || [];
 
   return (
     <div className="min-h-screen bg-gray-100 text-gray-900">
@@ -60,9 +52,10 @@ const ProductDetail = () => {
         <div>
           <img
             src={image}
-            alt={productName}
+            alt={`${productName} product illustration`}
             className="h-[400px] w-full rounded-xl object-cover shadow-lg"
           />
+          <p className="mt-3 text-xs text-slate-500">Illustrations are representative unless an official model-specific photograph is provided.</p>
         </div>
 
         <div className="flex flex-col justify-center">
@@ -97,14 +90,14 @@ const ProductDetail = () => {
               Key Features
             </h2>
 
-            <div className="space-y-5">
-              {features.map((feature, index) => (
-                <div key={index} className="flex items-center gap-3">
+            {features.length ? <div className="space-y-5">
+              {features.map((feature) => (
+                <div key={feature} className="flex items-center gap-3">
                   <CheckCircle className="shrink-0 text-yellow-500" />
                   <p className="text-gray-700">{feature}</p>
                 </div>
               ))}
-            </div>
+            </div> : <p className="text-sm leading-7 text-slate-600">Verified feature details are not yet available for this listing.</p>}
           </div>
 
           <div>
@@ -112,14 +105,14 @@ const ProductDetail = () => {
               Applications
             </h2>
 
-            <div className="space-y-5">
-              {applications.map((application, index) => (
-                <div key={index} className="flex items-center gap-3">
+            {applications.length ? <div className="space-y-5">
+              {applications.map((application) => (
+                <div key={application} className="flex items-center gap-3">
                   <CheckCircle className="shrink-0 text-yellow-500" />
                   <p className="text-gray-700">{application}</p>
                 </div>
               ))}
-            </div>
+            </div> : <p className="text-sm leading-7 text-slate-600">Application suitability depends on the selected model and process conditions.</p>}
           </div>
 
         </div>
@@ -130,10 +123,20 @@ const ProductDetail = () => {
           Technical Specifications
         </h2>
 
-        <p className="mx-auto max-w-2xl text-gray-600">
-          Detailed technical specifications will be added using the official
-          product catalogue.
-        </p>
+        <div className="mx-auto mt-5 max-w-3xl text-left">
+          {specifications.length ? (
+            <ul className="space-y-3">
+              {specifications.map((specification) => (
+                <li key={specification} className="rounded-lg bg-white p-4 text-sm leading-6 text-slate-700">{specification}</li>
+              ))}
+            </ul>
+          ) : <p className="text-gray-600">Product-specific technical specifications are pending an approved manufacturer datasheet.</p>}
+          {productData?.source && (
+            <a href={productData.source} target="_blank" rel="noreferrer" className="mt-5 inline-block text-sm font-semibold text-sky-800 underline">
+              Open official manufacturer product page
+            </a>
+          )}
+        </div>
       </section>
 
     </div>

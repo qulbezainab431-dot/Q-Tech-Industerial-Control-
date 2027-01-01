@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title desc">
+  <title id="title">Portable flow meter illustration</title>
+  <desc id="desc">Original illustration of a portable handheld flow instrument.</desc>
+  <rect width="720" height="480" rx="28" fill="#eef3f7"/>
+  <path d="M0 390h720v90H0z" fill="#dfe7ed"/>
+  <g stroke="#24384b" stroke-width="9" stroke-linejoin="round">
+    <path d="m276 113 171-38 80 211-171 39z" fill="#f8fafc"/>
+    <path d="m313 132 118-26 36 95-118 27z" fill="#23384c"/>
+    <path d="m327 147 90-20 21 53-90 20z" fill="#b9d9d7" stroke="none"/>
+    <path d="m304 325 169-38 22 45-165 37z" fill="#687f91"/>
+    <circle cx="358" cy="248" r="15" fill="#f4b740"/>
+    <circle cx="417" cy="235" r="15" fill="#f8fafc"/>
+  </g>
+  <path d="M0 265h175m370 0h175" stroke="#516b7c" stroke-width="22" stroke-linecap="round"/>
+  <path d="M44 265h95m440 0h95" stroke="#f4b740" stroke-width="5" stroke-dasharray="12 10"/>
+  <text x="360" y="437" text-anchor="middle" fill="#33485a" font-family="Arial,sans-serif" font-size="19" font-weight="700">Illustrative handheld meter — verify technology</text>
+</svg>
