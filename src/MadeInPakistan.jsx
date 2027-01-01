@@ -94,6 +94,13 @@ const pt100Types = [
   },
 ];
 
+const pt100AccuracyClasses = [
+  { name: "Class AA", tolerance: "±(0.10 + 0.0017 × |t|) °C" },
+  { name: "Class A", tolerance: "±(0.15 + 0.0020 × |t|) °C" },
+  { name: "Class B", tolerance: "±(0.30 + 0.0050 × |t|) °C" },
+  { name: "Class C", tolerance: "±(0.60 + 0.0100 × |t|) °C" },
+];
+
 const AnimatedPanel = ({ id, open, children }) => (
   <div
     id={id}
@@ -260,7 +267,7 @@ const MadeInPakistan = () => {
               <span>
                 <span className="block text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Explore sensor configurations</span>
                 <span role="heading" aria-level="2" className="mt-2 block text-2xl font-semibold text-slate-950 md:text-3xl">PT100 Temperature Sensors</span>
-                <span className="mt-2 block text-sm leading-6 text-slate-600">Open to compare 2-wire, 3-wire and 4-wire connections.</span>
+                <span className="mt-2 block text-sm leading-6 text-slate-600">Explore wiring configurations and accuracy classes.</span>
               </span>
               <ChevronDown className={`shrink-0 text-amber-700 transition-transform duration-300 ${openSection === "pt100" ? "rotate-180" : ""}`} />
             </button>
@@ -294,6 +301,23 @@ const MadeInPakistan = () => {
                       </article>
                     );
                   })}
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-white p-6">
+                  <h3 className="text-xl font-semibold text-slate-950">IEC 60751 accuracy classes</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-600">
+                    Common Pt100 tolerance classes are shown below. In each formula, <i>t</i> is temperature in °C and |t| is its absolute value; the result is the permitted sensor deviation.
+                  </p>
+                  <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                    {pt100AccuracyClasses.map((item) => (
+                      <article key={item.name} className="rounded-xl bg-slate-50 p-4">
+                        <h4 className="font-bold text-slate-950">{item.name}</h4>
+                        <p className="mt-2 font-mono text-sm text-slate-700">{item.tolerance}</p>
+                      </article>
+                    ))}
+                  </div>
+                  <p className="mt-4 text-xs leading-5 text-slate-500">
+                    These are sensor tolerance limits; transmitter, wiring and installation errors are additional. Usable temperature ranges depend on sensor construction and manufacturer, so check the approved datasheet for the specific probe.
+                  </p>
                 </div>
                 <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6">
                   <h3 className="flex items-center gap-2 font-bold"><Info size={18} /> Designations to confirm before listing</h3>
