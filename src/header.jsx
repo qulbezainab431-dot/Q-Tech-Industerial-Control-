@@ -26,20 +26,20 @@ const Header = () => {
 
   return (
     <header className="relative z-50 border-b border-white/10 bg-slate-950 text-white">
-      <div className="mx-auto flex h-[104px] max-w-[1440px] items-center justify-between gap-6 px-5 md:px-8">
+      <div className="mx-auto flex h-[112px] max-w-[1440px] items-center justify-between gap-6 px-5 md:px-8">
 
         <Link to="/" className="flex shrink-0 items-center gap-3">
           <img
             src="/q tech logo.jpeg"
             alt="Q-Tech Industrial Control Logo"
-            className="h-20 w-20 rounded-full border border-white/10 object-cover"
+            className="h-[88px] w-[88px] rounded-full border border-white/10 object-cover"
           />
 
           <div>
-            <h1 className="text-2xl font-bold leading-tight md:text-3xl">
+            <h1 className="text-3xl font-bold leading-tight md:text-4xl">
               Q-Tech
             </h1>
-            <p className="hidden text-xs font-semibold uppercase tracking-[0.22em] text-slate-400 sm:block">
+            <p className="hidden text-sm font-semibold uppercase tracking-[0.22em] text-slate-400 sm:block">
               Industrial Control
             </p>
           </div>
@@ -98,7 +98,7 @@ const Header = () => {
       </div>
 
       {mobileOpen && (
-        <nav className="absolute inset-x-0 top-[104px] border-t border-white/10 bg-slate-950 px-5 py-5 shadow-2xl lg:hidden">
+        <nav className="absolute inset-x-0 top-[112px] border-t border-white/10 bg-slate-950 px-5 py-5 shadow-2xl lg:hidden">
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
