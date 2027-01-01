@@ -3,51 +3,6 @@ import { useState } from "react";
 import { ArrowRight, ChevronDown, Factory, Info } from "lucide-react";
 import researchSources from "./data/researchSources";
 
-const constructionFields = [
-  {
-    title: "Thermocouples",
-    image: "/assets/industrial/thermocouple.svg",
-    construction: "Two dissimilar thermoelement conductors meet at a measuring junction. A sheath, insulation and termination can be selected for the installation.",
-    principle: "The temperature difference between measuring and reference junctions produces a thermoelectric voltage.",
-    applications: "Furnaces, process equipment and temperature testing, subject to correct type and probe selection.",
-  },
-  {
-    title: "Mineral-insulated thermocouples",
-    image: "/assets/industrial/mineral-insulated-thermocouple.svg",
-    construction: "Thermoelement conductors are separated by compacted mineral insulation inside a protective metal sheath.",
-    principle: "The thermocouple junction generates a voltage related to the temperature difference at the junctions.",
-    applications: "Industrial measurement locations where a sheathed probe construction is suitable for the process.",
-  },
-  {
-    title: "High-temperature thermocouples",
-    image: "/assets/industrial/thermocouple.svg",
-    construction: "Thermoelement type and protective tube/sheath must be selected for the process temperature and atmosphere.",
-    principle: "Thermoelectric voltage is interpreted using the selected thermocouple type's reference relationship.",
-    applications: "Furnaces and heat-treatment equipment, only within the approved probe's rated conditions.",
-  },
-  {
-    title: "PT100 temperature sensors",
-    image: "/assets/industrial/pt100.svg",
-    construction: "A platinum resistance element is housed in a probe assembly with a selected sheath, insulation and lead configuration.",
-    principle: "The instrument infers temperature from the change in platinum element resistance.",
-    applications: "Process equipment, machinery and utility systems where a compatible RTD input is available.",
-  },
-  {
-    title: "Temperature transmitters",
-    image: "/assets/industrial/temperature-transmitter.svg",
-    construction: "An electronics module accepts supported temperature-sensor signals and is installed in a compatible housing or control system.",
-    principle: "The transmitter conditions and converts the sensor input to its configured output.",
-    applications: "Connecting compatible temperature sensors to process monitoring and control equipment.",
-  },
-  {
-    title: "Pressure transmitters",
-    image: "/assets/industrial/pressure-transmitter.svg",
-    construction: "A process connection interfaces pressure with a sensing element and transmitter electronics; wetted materials depend on the selected model.",
-    principle: "The sensing element responds to pressure and the instrument converts that response into an output.",
-    applications: "Pressure monitoring on process equipment, pipelines and vessels, subject to medium and model compatibility.",
-  },
-];
-
 const thermocoupleTypes = [
   {
     type: "B",
@@ -193,28 +148,6 @@ const MadeInPakistan = () => {
         <p className="mt-5 max-w-3xl rounded-lg border border-amber-300/30 bg-amber-300/10 p-4 text-sm leading-6 text-amber-100">
           Manufacturing status, exact product availability, approved specifications and any conformity claims must be checked with the Q-Tech technical team before publication as product commitments.
         </p>
-      </div>
-    </section>
-
-    <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-      <div className="mb-10">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Range overview</p>
-        <h2 className="mt-2 text-3xl font-semibold md:text-4xl">Sensors built around the process</h2>
-        <p className="mt-4 max-w-3xl leading-7 text-slate-600">Descriptions below explain general construction and operating principles. Numeric specifications are intentionally left for approved Q-Tech product datasheets.</p>
-      </div>
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {constructionFields.map((item) => (
-          <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h3 className="text-xl font-bold">{item.title}</h3>
-            <img src={item.image} alt={`${item.title} illustration; not a product photograph`} className="mt-4 w-full rounded-xl" loading="lazy" />
-            <dl className="mt-4 space-y-4 text-sm leading-6">
-              <div><dt className="font-semibold text-slate-900">Construction</dt><dd className="mt-1 text-slate-600">{item.construction}</dd></div>
-              <div><dt className="font-semibold text-slate-900">Working principle</dt><dd className="mt-1 text-slate-600">{item.principle}</dd></div>
-              <div><dt className="font-semibold text-slate-900">Applications</dt><dd className="mt-1 text-slate-600">{item.applications}</dd></div>
-            </dl>
-            <p className="mt-5 border-t border-slate-100 pt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">Technical specifications: awaiting approved datasheet</p>
-          </article>
-        ))}
       </div>
     </section>
 
